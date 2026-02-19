@@ -21,6 +21,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Generate embedded assets
+        run: npx tsx scripts/embed-assets.ts
+
       - name: Typecheck
         run: npm run typecheck
 

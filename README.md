@@ -26,9 +26,9 @@
 
 ```mermaid
 graph LR
-    A["1. Run It\nDouble-click the .exe\nor paste one command"] --> B["2. Choose\nPick your project type\nand plugins in a wizard"]
-    B --> C["3. Install\nVibe Kit sets up\neverything automatically"]
-    C --> D["4. Code!\nType 'claude' and\nstart building"]
+    A["1. Run It<br/>Double-click the .exe<br/>or paste one command"] --> B["2. Choose<br/>Pick your project type<br/>and plugins in a wizard"]
+    B --> C["3. Install<br/>Vibe Kit sets up<br/>everything automatically"]
+    C --> D["4. Code!<br/>Type 'claude' and<br/>start building"]
 
     style A fill:#6c5ce7,stroke:#6c5ce7,color:#fff
     style B fill:#0984e3,stroke:#0984e3,color:#fff
@@ -86,12 +86,12 @@ The setup wizard will open in your browser at `http://localhost:3456`.
 
 ```mermaid
 graph LR
-    A["Welcome\nDetect your OS"] --> B["Project Type\nWeb, Mobile,\nGame, Full Stack"]
-    B --> C["Plugins\nChoose Claude\nCode plugins"]
-    C --> D["API Keys\nPaste keys for\nservices you use"]
-    D --> E["Permissions\nSet Claude's\naccess level"]
-    E --> F["Install\nLive progress\nas tools install"]
-    F --> G["Done!\nReady to code\nwith Claude"]
+    A["Welcome<br/>Detect your OS"] --> B["Project Type<br/>Web, Mobile,<br/>Game, Full Stack"]
+    B --> C["Plugins<br/>Choose Claude<br/>Code plugins"]
+    C --> D["API Keys<br/>Paste keys for<br/>services you use"]
+    D --> E["Permissions<br/>Set Claude's<br/>access level"]
+    E --> F["Install<br/>Live progress<br/>as tools install"]
+    F --> G["Done!<br/>Ready to code<br/>with Claude"]
 
     style A fill:#636e72,stroke:#636e72,color:#fff
     style B fill:#6c5ce7,stroke:#6c5ce7,color:#fff
@@ -247,8 +247,8 @@ Your keys are **never** stored as plain text, shown in logs, or sent over the in
 
 ```mermaid
 graph LR
-    A["Open a terminal\n(Terminal on Mac,\nPowerShell on Windows)"] --> B["Type **claude**\nand press Enter"]
-    B --> C["Tell Claude what\nto build in\nplain English"]
+    A["Open a terminal<br/>Terminal on Mac,<br/>PowerShell on Windows"] --> B["Type 'claude'<br/>and press Enter"]
+    B --> C["Tell Claude what<br/>to build in<br/>plain English"]
 
     style A fill:#2d3436,stroke:#636e72,color:#dfe6e9
     style B fill:#6c5ce7,stroke:#6c5ce7,color:#fff
@@ -363,12 +363,12 @@ Vibe Kit has three layers:
 
 ```mermaid
 graph TD
-    A["Shell Bootstrapper\n(install.sh / install.ps1)"] -->|"Ensures Node.js\nDownloads bundle"| B["Node.js Orchestrator\n(src/installer/)"]
-    B -->|"Installs tools\nGenerates configs"| C["Web UI Wizard\n(src/ui/ on :3456)"]
-    C -->|"Streams progress\nvia SSE"| D["Config Files Written"]
-    D --> E["~/.claude.json\n(MCP servers)"]
-    D --> F["~/.claude/settings.json\n(permissions)"]
-    D --> G["~/.claude/CLAUDE.md\n(instructions)"]
+    A["Shell Bootstrapper<br/>install.sh / install.ps1"] -->|"Ensures Node.js<br/>Downloads bundle"| B["Node.js Orchestrator<br/>src/installer/"]
+    B -->|"Installs tools<br/>Generates configs"| C["Web UI Wizard<br/>src/ui/ on :3456"]
+    C -->|"Streams progress<br/>via SSE"| D["Config Files Written"]
+    D --> E["~/.claude.json<br/>MCP servers"]
+    D --> F["~/.claude/settings.json<br/>permissions"]
+    D --> G["~/.claude/CLAUDE.md<br/>instructions"]
 
     style A fill:#e17055,stroke:#e17055,color:#fff
     style B fill:#0984e3,stroke:#0984e3,color:#fff

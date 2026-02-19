@@ -42,17 +42,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Create dist directory
+        run: mkdir -p dist
+
       - name: Embed assets + bundle CJS + generate SEA blob
         run: npm run build:exe
 
       - name: Copy Node.js binary
         shell: bash
         run: |
+          NODE_PATH=$(which node)
           if [[ "${{ runner.os }}" == "Windows" ]]; then
-            NODE_PATH=$(where node | head -1)
             cp "$NODE_PATH" dist/vibe-kit.exe
           else
-            cp "$(which node)" dist/vibe-kit
+            cp "$NODE_PATH" dist/vibe-kit
           fi
 
       - name: Remove code signature (macOS)
