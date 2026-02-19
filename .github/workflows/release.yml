@@ -1,0 +1,114 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            name: Windows x64
+            artifact: vibe-kit-windows-x64.exe
+            node_copy: copy "${{ github.workspace }}\node.exe" dist\vibe-kit.exe
+            node_path_cmd: where node
+          - os: macos-13
+            name: macOS Intel (x64)
+            artifact: vibe-kit-macos-x64
+            node_copy: cp "$(which node)" dist/vibe-kit
+            node_path_cmd: which node
+          - os: macos-14
+            name: macOS Apple Silicon (arm64)
+            artifact: vibe-kit-macos-arm64
+            node_copy: cp "$(which node)" dist/vibe-kit
+            node_path_cmd: which node
+
+    runs-on: ${{ matrix.os }}
+    name: Build — ${{ matrix.name }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Embed assets + bundle CJS + generate SEA blob
+        run: npm run build:exe
+
+      - name: Copy Node.js binary
+        shell: bash
+        run: |
+          if [[ "${{ runner.os }}" == "Windows" ]]; then
+            NODE_PATH=$(where node | head -1)
+            cp "$NODE_PATH" dist/vibe-kit.exe
+          else
+            cp "$(which node)" dist/vibe-kit
+          fi
+
+      - name: Remove code signature (macOS)
+        if: runner.os == 'macOS'
+        run: codesign --remove-signature dist/vibe-kit
+
+      - name: Inject SEA blob (Windows)
+        if: runner.os == 'Windows'
+        run: npx postject dist/vibe-kit.exe NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+
+      - name: Inject SEA blob (macOS)
+        if: runner.os == 'macOS'
+        run: npx postject dist/vibe-kit NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 --macho-segment-name NODE_SEA
+
+      - name: Sign ad-hoc (macOS)
+        if: runner.os == 'macOS'
+        run: codesign --sign - dist/vibe-kit
+
+      - name: Make executable (macOS)
+        if: runner.os == 'macOS'
+        run: chmod +x dist/vibe-kit
+
+      - name: Rename artifact
+        shell: bash
+        run: |
+          if [[ "${{ runner.os }}" == "Windows" ]]; then
+            mv dist/vibe-kit.exe "dist/${{ matrix.artifact }}"
+          else
+            mv dist/vibe-kit "dist/${{ matrix.artifact }}"
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.artifact }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Create Release
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: List artifacts
+        run: ls -lhR artifacts/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/vibe-kit-windows-x64.exe
+            artifacts/vibe-kit-macos-x64
+            artifacts/vibe-kit-macos-arm64
