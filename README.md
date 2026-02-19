@@ -24,17 +24,16 @@
 
 ## How It Works
 
-```
-  +------------------+       +------------------+       +------------------+       +------------------+
-  |                  |       |                  |       |                  |       |                  |
-  |   1. RUN IT      |  -->  |   2. CHOOSE      |  -->  |   3. INSTALL     |  -->  |   4. CODE!       |
-  |                  |       |                  |       |                  |       |                  |
-  |  Double-click    |       |  Pick your       |       |  Vibe Kit sets   |       |  Type "claude"   |
-  |  the .exe or     |       |  project type    |       |  up everything   |       |  and start       |
-  |  paste one       |       |  and plugins     |       |  automatically   |       |  building        |
-  |  command         |       |  in a wizard     |       |  with live       |       |  in plain        |
-  |                  |       |                  |       |  progress        |       |  English         |
-  +------------------+       +------------------+       +------------------+       +------------------+
+```mermaid
+graph LR
+    A["1. Run It\nDouble-click the .exe\nor paste one command"] --> B["2. Choose\nPick your project type\nand plugins in a wizard"]
+    B --> C["3. Install\nVibe Kit sets up\neverything automatically"]
+    C --> D["4. Code!\nType 'claude' and\nstart building"]
+
+    style A fill:#6c5ce7,stroke:#6c5ce7,color:#fff
+    style B fill:#0984e3,stroke:#0984e3,color:#fff
+    style C fill:#00b894,stroke:#00b894,color:#fff
+    style D fill:#fdcb6e,stroke:#fdcb6e,color:#333
 ```
 
 > The whole process takes about **5 minutes** on a typical internet connection.
@@ -85,57 +84,23 @@ The setup wizard will open in your browser at `http://localhost:3456`.
 
 ## What the Wizard Does
 
-<table>
-<tr><td width="50">
+```mermaid
+graph LR
+    A["Welcome\nDetect your OS"] --> B["Project Type\nWeb, Mobile,\nGame, Full Stack"]
+    B --> C["Plugins\nChoose Claude\nCode plugins"]
+    C --> D["API Keys\nPaste keys for\nservices you use"]
+    D --> E["Permissions\nSet Claude's\naccess level"]
+    E --> F["Install\nLive progress\nas tools install"]
+    F --> G["Done!\nReady to code\nwith Claude"]
 
-**1**
-</td><td>
-
-**Welcome** — Vibe Kit detects your OS and checks what's already installed
-</td></tr>
-<tr><td>
-
-**2**
-</td><td>
-
-**Pick your project type** — Web app, mobile app, game, or all of the above
-</td></tr>
-<tr><td>
-
-**3**
-</td><td>
-
-**Choose plugins** — Review which Claude Code plugins will be enabled
-</td></tr>
-<tr><td>
-
-**4**
-</td><td>
-
-**Enter API keys** — Paste in keys for Anthropic, GitHub, Vercel, etc. (direct links provided)
-</td></tr>
-<tr><td>
-
-**5**
-</td><td>
-
-**Set permissions** — Choose how much freedom Claude Code has on your machine
-</td></tr>
-<tr><td>
-
-**6**
-</td><td>
-
-**Install** — Watch a live progress bar as tools are downloaded and configured
-</td></tr>
-<tr><td>
-
-**7**
-</td><td>
-
-**Done** — Summary of what was set up and how to start using Claude Code
-</td></tr>
-</table>
+    style A fill:#636e72,stroke:#636e72,color:#fff
+    style B fill:#6c5ce7,stroke:#6c5ce7,color:#fff
+    style C fill:#0984e3,stroke:#0984e3,color:#fff
+    style D fill:#e17055,stroke:#e17055,color:#fff
+    style E fill:#fdcb6e,stroke:#fdcb6e,color:#333
+    style F fill:#00b894,stroke:#00b894,color:#fff
+    style G fill:#00cec9,stroke:#00cec9,color:#fff
+```
 
 ---
 
@@ -280,14 +245,14 @@ Your keys are **never** stored as plain text, shown in logs, or sent over the in
 
 ## After Setup — What's Next?
 
-```
-  1. Open a terminal            2. Type "claude"             3. Tell it what to build
-  +------------------------+    +------------------------+    +------------------------+
-  |  $                     |    |  $ claude              |    |  > Create a portfolio  |
-  |                        |    |                        |    |    website with a      |
-  |                        |    |  Claude Code v1.x      |    |    dark theme          |
-  |                        |    |  Ready.                |    |                        |
-  +------------------------+    +------------------------+    +------------------------+
+```mermaid
+graph LR
+    A["Open a terminal\n(Terminal on Mac,\nPowerShell on Windows)"] --> B["Type **claude**\nand press Enter"]
+    B --> C["Tell Claude what\nto build in\nplain English"]
+
+    style A fill:#2d3436,stroke:#636e72,color:#dfe6e9
+    style B fill:#6c5ce7,stroke:#6c5ce7,color:#fff
+    style C fill:#00b894,stroke:#00b894,color:#fff
 ```
 
 **Example prompts to try:**
@@ -396,12 +361,22 @@ Options:
 
 Vibe Kit has three layers:
 
-```
-  Shell Bootstrapper ──> Node.js Orchestrator ──> Web UI Wizard
-  (install.sh/.ps1)      (src/installer/)         (src/ui/ on :3456)
-        |                       |                        |
-   Ensures Node.js        Installs tools           Streams progress
-   Downloads bundle       Generates configs        via SSE to browser
+```mermaid
+graph TD
+    A["Shell Bootstrapper\n(install.sh / install.ps1)"] -->|"Ensures Node.js\nDownloads bundle"| B["Node.js Orchestrator\n(src/installer/)"]
+    B -->|"Installs tools\nGenerates configs"| C["Web UI Wizard\n(src/ui/ on :3456)"]
+    C -->|"Streams progress\nvia SSE"| D["Config Files Written"]
+    D --> E["~/.claude.json\n(MCP servers)"]
+    D --> F["~/.claude/settings.json\n(permissions)"]
+    D --> G["~/.claude/CLAUDE.md\n(instructions)"]
+
+    style A fill:#e17055,stroke:#e17055,color:#fff
+    style B fill:#0984e3,stroke:#0984e3,color:#fff
+    style C fill:#6c5ce7,stroke:#6c5ce7,color:#fff
+    style D fill:#636e72,stroke:#636e72,color:#fff
+    style E fill:#00b894,stroke:#00b894,color:#fff
+    style F fill:#00b894,stroke:#00b894,color:#fff
+    style G fill:#00b894,stroke:#00b894,color:#fff
 ```
 
 For a deep dive, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
