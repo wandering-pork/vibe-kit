@@ -1,0 +1,10 @@
+{
+  "id": "memory",
+  "name": "Memory",
+  "description": "Persistent knowledge graph for storing and retrieving information across sessions",
+  "npmPackage": "@anthropic-ai/mcp-memory",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-memory"],
+  "requiredKeys": [],
+  "stacks": ["web", "mobile", "gamedev", "fullstack"]
+}

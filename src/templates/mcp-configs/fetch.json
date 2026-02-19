@@ -1,0 +1,10 @@
+{
+  "id": "fetch",
+  "name": "Fetch",
+  "description": "Fetch and parse web content, APIs, and documentation",
+  "npmPackage": "@anthropic-ai/mcp-fetch",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-fetch"],
+  "requiredKeys": [],
+  "stacks": ["web", "mobile", "gamedev", "fullstack"]
+}

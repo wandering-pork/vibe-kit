@@ -1,0 +1,21 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "description": "Manage Supabase databases, auth, and storage",
+  "npmPackage": "@anthropic-ai/mcp-supabase",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-supabase"],
+  "env": {
+    "SUPABASE_ACCESS_TOKEN": "Supabase access token"
+  },
+  "requiredKeys": [
+    {
+      "key": "SUPABASE_ACCESS_TOKEN",
+      "name": "Supabase Access Token",
+      "description": "Access token for Supabase project management",
+      "required": true,
+      "url": "https://supabase.com/dashboard/account/tokens"
+    }
+  ],
+  "stacks": ["web", "fullstack"]
+}

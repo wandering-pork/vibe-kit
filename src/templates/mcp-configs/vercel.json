@@ -1,0 +1,21 @@
+{
+  "id": "vercel",
+  "name": "Vercel",
+  "description": "Deploy and manage Vercel projects, check deployments and logs",
+  "npmPackage": "vercel-mcp",
+  "command": "npx",
+  "args": ["-y", "vercel-mcp"],
+  "env": {
+    "VERCEL_TOKEN": "Vercel API token"
+  },
+  "requiredKeys": [
+    {
+      "key": "VERCEL_TOKEN",
+      "name": "Vercel Token",
+      "description": "API token for managing Vercel deployments",
+      "required": true,
+      "url": "https://vercel.com/account/tokens"
+    }
+  ],
+  "stacks": ["web", "fullstack"]
+}

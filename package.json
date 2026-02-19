@@ -1,0 +1,35 @@
+{
+  "name": "ai-packaged",
+  "version": "0.1.0",
+  "description": "Bootstrap a fresh machine for AI-assisted vibe coding with Claude Code",
+  "type": "module",
+  "main": "dist/bootstrap.js",
+  "bin": {
+    "ai-packaged": "dist/bootstrap.js"
+  },
+  "scripts": {
+    "build": "tsup src/cli/index.ts --format esm --out-dir dist --target node20 --clean --no-splitting",
+    "build:exe": "tsx scripts/embed-assets.ts && tsup --config tsup-exe.config.ts && node --experimental-sea-config sea-config.json",
+    "dev": "tsx src/cli/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "build:sidecar": "tsx scripts/build-sidecar.ts"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@yao-pkg/pkg": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

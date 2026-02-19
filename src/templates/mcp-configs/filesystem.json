@@ -1,0 +1,10 @@
+{
+  "id": "filesystem",
+  "name": "Filesystem",
+  "description": "Read, write, and manage files on your local machine",
+  "npmPackage": "@anthropic-ai/mcp-filesystem",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-filesystem"],
+  "requiredKeys": [],
+  "stacks": ["web", "mobile", "gamedev", "fullstack"]
+}

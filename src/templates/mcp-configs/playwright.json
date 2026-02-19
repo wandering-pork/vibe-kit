@@ -1,0 +1,10 @@
+{
+  "id": "playwright",
+  "name": "Playwright",
+  "description": "Browser automation for testing, scraping, and interacting with web pages",
+  "npmPackage": "@anthropic-ai/mcp-playwright",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-playwright"],
+  "requiredKeys": [],
+  "stacks": ["web", "fullstack"]
+}

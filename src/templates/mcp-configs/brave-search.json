@@ -1,0 +1,21 @@
+{
+  "id": "brave-search",
+  "name": "Brave Search",
+  "description": "Search the web using Brave Search API for up-to-date information",
+  "npmPackage": "@anthropic-ai/mcp-brave-search",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-brave-search"],
+  "env": {
+    "BRAVE_API_KEY": "Brave Search API key"
+  },
+  "requiredKeys": [
+    {
+      "key": "BRAVE_API_KEY",
+      "name": "Brave Search API Key",
+      "description": "API key for Brave Search web queries",
+      "required": true,
+      "url": "https://brave.com/search/api/"
+    }
+  ],
+  "stacks": ["web", "gamedev", "fullstack"]
+}

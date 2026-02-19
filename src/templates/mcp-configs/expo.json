@@ -1,0 +1,21 @@
+{
+  "id": "expo",
+  "name": "Expo",
+  "description": "Manage Expo projects, builds, and deployments for React Native",
+  "npmPackage": "@anthropic-ai/mcp-expo",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-expo"],
+  "env": {
+    "EXPO_ACCESS_TOKEN": "Expo access token"
+  },
+  "requiredKeys": [
+    {
+      "key": "EXPO_ACCESS_TOKEN",
+      "name": "Expo Access Token",
+      "description": "Access token for Expo build and deployment services",
+      "required": true,
+      "url": "https://expo.dev/accounts/[account]/settings/access-tokens"
+    }
+  ],
+  "stacks": ["mobile", "fullstack"]
+}

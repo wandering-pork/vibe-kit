@@ -1,0 +1,21 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "description": "Create repos, manage issues/PRs, search code on GitHub",
+  "npmPackage": "@anthropic-ai/mcp-github",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-github"],
+  "env": {
+    "GITHUB_TOKEN": "GitHub personal access token"
+  },
+  "requiredKeys": [
+    {
+      "key": "GITHUB_TOKEN",
+      "name": "GitHub Token",
+      "description": "Personal access token for GitHub API access",
+      "required": true,
+      "url": "https://github.com/settings/tokens"
+    }
+  ],
+  "stacks": ["web", "mobile", "gamedev", "fullstack"]
+}

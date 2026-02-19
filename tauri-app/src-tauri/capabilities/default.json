@@ -1,0 +1,19 @@
+{
+  "identifier": "default",
+  "description": "Default capability for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "shell:allow-spawn",
+    "shell:allow-execute",
+    {
+      "identifier": "shell:allow-sidecar",
+      "allow": [
+        {
+          "name": "ai-packaged-sidecar",
+          "args": true
+        }
+      ]
+    }
+  ]
+}

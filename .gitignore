@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-cjs/
+*.tsbuildinfo
+*.blob
+*.exe
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.local
+*.key
+secrets.enc
+
+# Tauri build output
+tauri-app/src-tauri/target/
+tauri-app/node_modules/
+
+# Generated files
+src/ui/embedded-assets.ts

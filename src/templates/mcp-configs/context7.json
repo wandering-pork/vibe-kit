@@ -1,0 +1,10 @@
+{
+  "id": "context7",
+  "name": "Context7",
+  "description": "Access up-to-date documentation for any library or framework",
+  "npmPackage": "@anthropic-ai/mcp-context7",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-context7"],
+  "requiredKeys": [],
+  "stacks": []
+}

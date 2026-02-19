@@ -1,0 +1,49 @@
+{
+  "productName": "AI Packaged",
+  "version": "0.1.0",
+  "identifier": "dev.ai-packaged.app",
+  "build": {
+    "frontendDist": "../",
+    "devUrl": "http://localhost:3456"
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/ai-packaged-sidecar"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "AI Packaged \u2014 Setup Wizard",
+        "width": 900,
+        "height": 700,
+        "minWidth": 800,
+        "minHeight": 600,
+        "center": true,
+        "decorations": false,
+        "url": "http://localhost:3456"
+      }
+    ],
+    "security": {
+      "dangerousRemoteUrlAccess": [
+        {
+          "url": "http://localhost:3456/**"
+        }
+      ]
+    }
+  }
+}

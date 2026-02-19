@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Packaged — Setup Wizard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="wizard-header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">AI Packaged</span>
+      </div>
+      <div class="step-indicator" id="stepIndicator"></div>
+    </header>
+
+    <!-- Step containers -->
+    <main class="wizard-main">
+      <!-- Step 1: Welcome -->
+      <section class="step" id="step-welcome">
+        <h1>Welcome to AI Packaged</h1>
+        <p class="subtitle">Set up your machine for AI-assisted development with Claude Code in minutes.</p>
+        <div class="welcome-features">
+          <div class="feature"><span class="feature-icon">🛠</span><div><strong>Dev Tools</strong><p>Node.js, Git, VS Code, and more — installed automatically</p></div></div>
+          <div class="feature"><span class="feature-icon">🤖</span><div><strong>Claude Code</strong><p>AI coding assistant configured and ready to use</p></div></div>
+          <div class="feature"><span class="feature-icon">🔌</span><div><strong>MCP Servers</strong><p>Connect Claude to GitHub, Vercel, databases, and more</p></div></div>
+          <div class="feature"><span class="feature-icon">🔐</span><div><strong>Secure Keys</strong><p>API keys stored safely in your OS credential manager</p></div></div>
+        </div>
+        <button class="btn btn-primary" onclick="nextStep()">Get Started</button>
+      </section>
+
+      <!-- Step 2: Stack Selection -->
+      <section class="step hidden" id="step-stack">
+        <h2>Choose Your Stack</h2>
+        <p class="subtitle">Select what you'll be building. This determines which tools and MCP servers get installed.</p>
+        <div class="card-grid" id="stackGrid"></div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()" id="stackNext" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 3: MCP Server Selection -->
+      <section class="step hidden" id="step-mcp">
+        <h2>MCP Servers</h2>
+        <p class="subtitle">These connect Claude Code to external services. Toggle any you don't need.</p>
+        <div class="mcp-list" id="mcpList"></div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()">Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 4: API Keys -->
+      <section class="step hidden" id="step-keys">
+        <h2>API Keys</h2>
+        <p class="subtitle">Enter your API keys for the selected services. Keys are stored securely on your machine.</p>
+        <div class="keys-form" id="keysForm"></div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()" id="keysNext">Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 5: Permissions -->
+      <section class="step hidden" id="step-permissions">
+        <h2>Permission Level</h2>
+        <p class="subtitle">How much autonomy should Claude Code have?</p>
+        <div class="card-grid" id="permGrid"></div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" onclick="prevStep()">Back</button>
+          <button class="btn btn-primary" onclick="nextStep()" id="permNext" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 6: Install Progress -->
+      <section class="step hidden" id="step-install">
+        <h2>Installing</h2>
+        <p class="subtitle">Sit back while we set everything up.</p>
+        <div class="progress-list" id="progressList"></div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-status" id="progressStatus">Starting...</p>
+      </section>
+
+      <!-- Step 7: Done -->
+      <section class="step hidden" id="step-done">
+        <h2>You're All Set! 🎉</h2>
+        <p class="subtitle">Your machine is ready for AI-assisted development.</p>
+        <div class="done-info">
+          <div class="done-item"><strong>Next steps:</strong></div>
+          <ol>
+            <li>Open a terminal and run <code>claude</code> to start Claude Code</li>
+            <li>Or open VS Code — the Claude Code extension is ready</li>
+            <li>Try: <code>claude "create a new Next.js app"</code></li>
+          </ol>
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-primary" onclick="window.close()">Close</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

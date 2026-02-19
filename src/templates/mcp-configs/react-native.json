@@ -1,0 +1,10 @@
+{
+  "id": "react-native",
+  "name": "React Native",
+  "description": "React Native development tools and documentation access",
+  "npmPackage": "@anthropic-ai/mcp-react-native",
+  "command": "npx",
+  "args": ["-y", "@anthropic-ai/mcp-react-native"],
+  "requiredKeys": [],
+  "stacks": ["mobile", "fullstack"]
+}
